@@ -1,19 +1,45 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
 * {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+:root {
+  --duolingo-green: #58cc02;
+  --duolingo-green-dark: #46a302;
+  --duolingo-green-light: #89e219;
 }
 
 body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  background: white;
 }
 
-@keyframes slideInUp {
+.bg-duolingo-green {
+  background-color: var(--duolingo-green);
+}
+
+.text-duolingo-green {
+  color: var(--duolingo-green);
+}
+
+.border-duolingo-green {
+  border-color: var(--duolingo-green);
+}
+
+/* Progress bar styling - Duolingo green */
+[role="progressbar"] > div {
+  background-color: var(--duolingo-green) !important;
+  transition: width 0.3s ease;
+}
+
+/* Smooth animations */
+@keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -21,113 +47,132 @@ body {
   }
 }
 
-@keyframes float {
+@keyframes bounce {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0);
   }
   50% {
     transform: translateY(-10px);
   }
 }
 
-@keyframes pulse-glow {
+@keyframes pulse {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(251, 146, 60, 0.5);
+    opacity: 1;
   }
   50% {
-    box-shadow: 0 0 40px rgba(251, 146, 60, 0.8);
+    opacity: 0.8;
   }
 }
 
-.animate-slide-in {
-  animation: slideInUp 0.6s ease-out forwards;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #10b981, #3b82f6);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #059669, #2563eb);
-}
-
-/* Progress bar custom styling */
-[role="progressbar"] {
-  background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
-  background-size: 200% 100%;
-  animation: shimmer 2s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-/* Button hover effects */
-button {
-  position: relative;
-  overflow: hidden;
-}
-
-button::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-button:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
-/* Card entrance animation */
-.grid > div {
-  animation: slideInUp 0.6s ease-out forwards;
+/* Apply entrance animations */
+.grid > div,
+.space-y-4 > div {
+  animation: slideUp 0.4s ease-out forwards;
   opacity: 0;
 }
 
-.grid > div:nth-child(1) {
-  animation-delay: 0.1s;
+.grid > div:nth-child(1) { animation-delay: 0.05s; }
+.grid > div:nth-child(2) { animation-delay: 0.1s; }
+.grid > div:nth-child(3) { animation-delay: 0.15s; }
+.grid > div:nth-child(4) { animation-delay: 0.2s; }
+.grid > div:nth-child(5) { animation-delay: 0.25s; }
+.grid > div:nth-child(6) { animation-delay: 0.3s; }
+
+.space-y-4 > div:nth-child(1) { animation-delay: 0.05s; }
+.space-y-4 > div:nth-child(2) { animation-delay: 0.1s; }
+.space-y-4 > div:nth-child(3) { animation-delay: 0.15s; }
+.space-y-4 > div:nth-child(4) { animation-delay: 0.2s; }
+
+/* Hover effects */
+button:hover {
+  transform: scale(1.02);
+  transition: transform 0.2s ease;
 }
 
-.grid > div:nth-child(2) {
-  animation-delay: 0.2s;
+button:active {
+  transform: scale(0.98);
 }
 
-.grid > div:nth-child(3) {
-  animation-delay: 0.3s;
+/* Custom scrollbar - green theme */
+::-webkit-scrollbar {
+  width: 12px;
 }
 
-.grid > div:nth-child(4) {
-  animation-delay: 0.4s;
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
 }
 
-/* Hover glow effect for cards */
-.group:hover {
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+::-webkit-scrollbar-thumb {
+  background: var(--duolingo-green);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--duolingo-green-dark);
+}
+
+/* Celebrate animation for completed items */
+@keyframes celebrate {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-5deg); }
+  50% { transform: scale(1.1) rotate(5deg); }
+  75% { transform: scale(1.1) rotate(-5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.celebrate {
+  animation: celebrate 0.5s ease;
+}
+
+/* Locked item styling */
+.locked {
+  cursor: not-allowed;
+  user-select: none;
+}
+
+/* Shadow effects like Duolingo */
+.shadow-duolingo {
+  box-shadow: 0 4px 0 0 var(--duolingo-green-dark);
+}
+
+.shadow-duolingo:active {
+  box-shadow: 0 2px 0 0 var(--duolingo-green-dark);
+  transform: translateY(2px);
+}
+
+/* Gradient backgrounds */
+.gradient-green {
+  background: linear-gradient(180deg, var(--duolingo-green-light), var(--duolingo-green));
+}
+
+/* Pulse animation for streak */
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Loading states */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Focus states for accessibility */
+button:focus,
+input:focus {
+  outline: 3px solid var(--duolingo-green);
+  outline-offset: 2px;
+}
+
+/* Responsive font sizes */
+@media (max-width: 768px) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
 }
